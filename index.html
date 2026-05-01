@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contested Waters</title>
+  <meta name="description" content="A long-form digital essay on Pacific salmon, Indigenous treaty rights, Chinese cannery labor, dams, and environmental justice in the American West.">
+  <link rel="icon" href="websitelogo.png" type="image/png">
+  <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500&display=swap');
+
+:root {
+  --background: #FAFAF7;
+  --ink: #1F2937;
+  --mute: #6B7280;
+  --rule: #E5E7EB;
+  --accent: #B85C3D;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --reading-width: 680px;
+  --wide-width: 920px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.7;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  background: var(--accent);
+  z-index: 200;
+  transition: width 60ms linear;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  background: var(--background);
+  border-bottom: 1px solid var(--rule);
+  z-index: 100;
+}
+
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.1rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.nav-brand {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.nav-section {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--mute);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
+  padding-left: 0.8rem;
+  border-left: 1px solid var(--rule);
+}
+
+.nav-section.visible { opacity: 1; }
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.nav-list a {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  position: relative;
+  padding: 0.25rem 0;
+  display: inline-block;
+}
+
+.nav-list a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: auto;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 200ms var(--ease-out);
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after { width: 100%; }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 0.4rem 0.6rem;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 18px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin: 0 0 1.25rem;
+}
+
+.eyebrow.mute { color: var(--mute); }
+
+/* Page visibility */
+.page { display: none; }
+.page.active { display: block; }
+
+/* Hero */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  min-height: 480px;
+  overflow: hidden;
+  background: #1a1f24;
+}
+
+.hero-image {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -20%;
+  width: 100%;
+  height: 140%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.15) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-title-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0 var(--gutter) clamp(2rem, 6vh, 4rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-title-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--background);
+  margin: 0 0 0.75rem;
+}
+
+.hero-subtitle {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  line-height: 1.4;
+  color: var(--background);
+  opacity: 0.85;
+  margin: 0;
+  max-width: 36rem;
+}
+
+.intro {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: clamp(5rem, 12vh, 8rem) var(--gutter);
+}
+
+.intro p {
+  margin: 0 0 1.4rem;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.intro p:last-child { margin-bottom: 0; }
+
+.page-header {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: clamp(5rem, 11vh, 7rem) var(--gutter) clamp(3rem, 7vh, 5rem);
+}
+
+.page-eyebrow {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin: 0 0 1.25rem;
+}
+
+.page-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+}
+
+.page-deck {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--mute);
+  margin: 0;
+}
+
+.article {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(4rem, 10vh, 7rem);
+}
+
+.article p { margin: 0 0 1.4rem; color: var(--ink); }
+
+.article h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 3.75rem 0 0.75rem;
+  color: var(--ink);
+}
+
+.article h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 2.25rem 0 0.5rem;
+  color: var(--ink);
+}
+
+.article a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-thickness 150ms var(--ease-out);
+}
+
+.article a:hover { text-decoration-thickness: 2px; }
+
+.pullquote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: center;
+  margin: 3rem auto;
+  padding: 1.75rem 0;
+  max-width: 32rem;
+  position: relative;
+}
+
+.pullquote::before,
+.pullquote::after {
+  content: '';
+  display: block;
+  width: 50%;
+  height: 1px;
+  background: var(--rule);
+  margin: 0 auto;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.pullquote::before { top: 0; }
+.pullquote::after  { bottom: 0; }
+
+.article blockquote {
+  margin: 2rem 0 2rem 1.5rem;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 2px solid var(--accent);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.article blockquote cite {
+  display: block;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 13px;
+  color: var(--mute);
+  margin-top: 0.75rem;
+}
+
+.figure { margin: 2.5rem 0; }
+.figure-inline { width: 100%; }
+
+.figure-wide {
+  width: var(--wide-width);
+  max-width: calc(100% + 2 * var(--gutter));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.figure-full {
+  width: 100vw;
+  max-width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+}
+
+.figure img,
+.figure-placeholder {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--rule);
+}
+
+.figure-placeholder {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mute);
+  background:
+    repeating-linear-gradient(
+      45deg,
+      var(--background) 0,
+      var(--background) 8px,
+      var(--rule) 8px,
+      var(--rule) 9px
+    );
+  text-align: center;
+  padding: 1rem;
+}
+
+.figure-inline,
+.figure-wide {
+  transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+}
+
+.figure-inline:hover,
+.figure-wide:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -8px rgba(31, 41, 55, 0.18);
+}
+
+.figure-wide:hover { transform: translate(-50%, -4px); }
+
+.figure figcaption {
+  margin-top: 0.85rem;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mute);
+  text-align: left;
+}
+
+.figure figcaption .credit { font-style: italic; }
+
+.content-note {
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--mute);
+  border-left: 2px solid var(--rule);
+  padding: 0.35rem 0 0.35rem 1rem;
+  margin: 2.5rem 0 1.75rem;
+}
+
+a.cite-link {
+  color: #2c4a7c;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44, 74, 124, 0.35);
+  font-style: normal;
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+a.cite-link:hover {
+  color: #1a2e52;
+  border-bottom-color: #1a2e52;
+}
+
+@keyframes cite-flash {
+  0%   { background-color: rgba(44, 74, 124, 0.18); }
+  60%  { background-color: rgba(44, 74, 124, 0.10); }
+  100% { background-color: transparent; }
+}
+.bib-entry.cite-highlighted {
+  animation: cite-flash 2s var(--ease-out) forwards;
+  border-radius: 6px;
+}
+
+.chapter-nav {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: clamp(3rem, 7vh, 5rem) var(--gutter);
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.chapter-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  display: block;
+  cursor: pointer;
+}
+
+.chapter-nav .label {
+  display: block;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mute);
+  margin-bottom: 0.5rem;
+  transition: color 200ms var(--ease-out);
+}
+
+.chapter-nav .chapter-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.chapter-nav a:hover .label { color: var(--accent); }
+.chapter-nav .next { text-align: right; }
+
+.bib-list {
+  max-width: var(--reading-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(4rem, 10vh, 7rem);
+  list-style: none;
+}
+
+.bib-entry { margin-bottom: 3rem; }
+.bib-entry:last-child { margin-bottom: 0; }
+
+.bib-tags {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mute);
+  margin-bottom: 0.6rem;
+}
+
+.bib-tags .sep { margin: 0 0.6rem; opacity: 0.5; }
+
+.bib-citation {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  padding-left: 2rem;
+  text-indent: -2rem;
+}
+
+.bib-citation em { font-style: italic; font-weight: 400; }
+
+.bib-annotation {
+  margin-top: 0.9rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--rule);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--mute);
+}
+
+.bib-annotation p { margin: 0 0 0.8rem; }
+.bib-annotation p:last-child { margin: 0; }
+
+.resource-section {
+  max-width: var(--reading-width);
+  margin: 3rem auto 0;
+  padding: 2.5rem var(--gutter) clamp(4rem, 10vh, 7rem);
+  border-top: 1px solid var(--rule);
+}
+
+.resource-section-heading {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  margin: 0 0 2rem;
+}
+
+.resource-list { list-style: none; padding: 0; margin: 0; }
+
+.resource-item {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.resource-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.resource-name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: #2c4a7c;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(44,74,124,0.35);
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.resource-name:hover { color: #1a2e52; border-bottom-color: #1a2e52; }
+
+.resource-url {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--mute);
+  margin-left: 0.6rem;
+}
+
+.resource-desc {
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--mute);
+  margin: 0.45rem 0 0;
+}
+
+.footer {
+  border-top: 1px solid var(--rule);
+  padding: 2rem var(--gutter) 4rem;
+  margin-top: clamp(3rem, 6vh, 5rem);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--mute);
+}
+
+.footer-inner em { font-style: italic; }
+
+.js-enabled .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 600ms var(--ease-out),
+    transform 600ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.js-enabled .reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-enabled .figure-wide.reveal { transform: translate(-50%, 20px); }
+.js-enabled .figure-wide.reveal.in { transform: translate(-50%, 0); }
+
+@media (max-width: 1023px) {
+  :root { --reading-width: 600px; --wide-width: 720px; }
+}
+
+@media (max-width: 767px) {
+  body { font-size: 17px; }
+
+  .nav-toggle { display: inline-block; }
+
+  .nav-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--background);
+    border-bottom: 1px solid var(--rule);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 0;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+
+  .nav-list.open { display: flex; }
+  .nav-list li { border-top: 1px solid var(--rule); }
+  .nav-list li:first-child { border-top: none; }
+
+  .nav-list a {
+    display: block;
+    padding: 1rem var(--gutter);
+  }
+
+  .nav-list a::after { display: none; }
+  .nav-list a.active { color: var(--accent); }
+  .nav-section { display: none; }
+
+  .hero { height: 50vh; min-height: 360px; }
+  .hero-title { font-size: clamp(2.5rem, 11vw, 4rem); }
+  .page-title { font-size: clamp(2.25rem, 8vw, 3rem); }
+
+  .figure-wide,
+  .js-enabled .figure-wide.reveal,
+  .js-enabled .figure-wide.reveal.in {
+    width: 100%;
+    margin-left: 0;
+    transform: translateY(0);
+  }
+  .js-enabled .figure-wide.reveal { transform: translateY(20px); }
+  .js-enabled .figure-wide.reveal.in { transform: translateY(0); }
+  .figure-wide:hover { transform: translateY(-4px); }
+
+  .chapter-nav { grid-template-columns: 1fr; gap: 1.5rem; }
+  .chapter-nav .next { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .js-enabled .reveal,
+  .js-enabled .figure-wide.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .js-enabled .figure-wide.reveal { transform: translateX(-50%); }
+
+  .figure-inline:hover,
+  .figure-wide:hover { transform: none; box-shadow: none; }
+  .figure-wide:hover { transform: translateX(-50%); }
+  .hero-image { transform: none !important; }
+}
+
+  </style>
+</head>
+<body>
+
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <div style="display:flex; align-items:center;">
+        <a href="#home" class="nav-brand" data-page="home">Contested Waters</a>
+        <span class="nav-section" aria-hidden="true"></span>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      <ul class="nav-list">
+        <li><a href="#treaty-rights" data-page="treaty-rights">Treaty Rights</a></li>
+        <li><a href="#cannery-labor" data-page="cannery-labor">Cannery Labor</a></li>
+        <li><a href="#dams" data-page="dams">Dams</a></li>
+        <li><a href="#justice" data-page="justice">Justice</a></li>
+        <li><a href="#works-cited" data-page="works-cited">Works Cited</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+
+<div class="page" id="page-home">
+  <main>
+    <section class="hero">
+      <img class="hero-image" src="homepageimage.jpeg" alt="">
+      <div class="hero-title-wrap">
+        <div class="hero-title-inner">
+          <h1 class="hero-title">Contested Waters</h1>
+          <p class="hero-subtitle">Pacific salmon, Indigenous treaty rights, and the long history of who gets to fish the American West.</p>
+        </div>
+      </div>
+    </section>
+    <section class="intro">
+      <p class="eyebrow">About this project</p>
+      <p>The collapse of Pacific salmon is usually told as an environmental story — too many dams, too few fish, hatcheries that didn't deliver. That telling skips a century of decisions about who counted as a fisherman, whose treaties counted as law, and whose labor was disposable.</p>
+      <p>This site follows the salmon through four entangled histories: the long assault on Indigenous fishing rights from the Stevens Treaties through the Boldt Decision; the Chinese workers whose hands built the canning industry that then engineered them out of it; the dam-building era that turned living rivers into watts; and the contemporary fight to undo what those decisions did, led largely by the people who were harmed first.</p>
+      <p>The argument is simple. Conservation that ignores the colonial, racial, and economic systems that created this crisis will reproduce it.</p>
+    </section>
+  </main>
+</div>
+
+
+<div class="page" id="page-treaty-rights">
+  <main>
+    <header class="page-header">
+      <p class="page-eyebrow">Chapter 01 &middot; Sovereignty</p>
+      <h1 class="page-title">Indigenous Fishing Traditions &amp; Treaty Rights</h1>
+      <p class="page-deck">From the Stevens Treaties of the 1850s through the Boldt Decision of 1974, the question was never whether tribes had a right to fish — only whether the United States would honor what it had already promised.</p>
+    </header>
+    <article class="article">
+      <p>Right before Christmas of 1945, Billy Frank Jr. was dragged off a gravel bar on the Nisqually River by state game wardens at age 14 for doing what his family had done on that river for generations. It was the first of more than fifty arrests he would endure over three decades <em>(Wilkinson, Intro)</em>. This section traces a clear central injustice: the Nisqually&rsquo;s right to fish was written into federal law in 1854 and for three decades, the state chose not to honor it.</p>
+      <h2>Precontact Salmon Cultures</h2>
+      <p>For the Lummi and Straits Salish peoples, salmon was a key provider of subsistence, trade, and social identity. Reef net fishing, a technology that required coordinated crews of up to 15 people, was productive enough that a single day at Lopez Island could yield 4,000 fish <em>(Boxberger, p. 16)</em>. Weir sites on upriver tributaries operated under kin-group ownership, with access allocated through family networks that stretched across the entire Straits Salish speech community. Precontact, salmon consumption among the Lummis people is estimated to be roughly 600 pounds per capita, which is one of the highest in the Northwest Coast culture area <em>(Boxberger, p. 13)</em>. This figure reflects a sophisticated and labor-intensive food system capable of sustaining such large populations.</p>
+      <h2>The Stevens Treaties</h2>
+      <p>In December of 1854, Washington Territory Governor Isaac Stevens convened a treaty council at Medicine Creek, with negotiations being conducted in Chinook trade jargon rather than the Salish language of the tribes <em>(Wilkinson, ch. 1)</em>. Article Three of the treaty gave the Nisqually, Puyallup, and Squaxin Island peoples the right to fish &ldquo;at all usual and accustomed grounds and stations, in common with all citizens of the Territory&rdquo; <em>(Treaty of Medicine Creek, 1854; quoted in Wilkinson, ch. 1)</em>. This article is loaded with ambiguity, allowing for federal authorities to read &ldquo;in common with&rdquo; as shared access, while tribes understood it as a reserved right that preceded state regulation. That interpretive dispute would drive a century of litigation.</p>
+      <figure class="figure figure-inline">
+        <img src="treatymapimage.png" alt="Map showing the territory covered by the Treaty of Medicine Creek, December 26, 1854, including lands of the Nisqually, Puyallup, and Squaxin Island tribes across Pierce, Thurston, and Kitsap counties in present-day Washington State." style="width:100%;display:block;">
+        <figcaption>The territory ceded under the Treaty of Medicine Creek (December 26, 1854), covering lands of the Nisqually, Puyallup, and Squaxin Island peoples across present-day Pierce, Thurston, and Kitsap counties.</figcaption>
+      </figure>
+      <h2>From Confinement to the Fish Wars</h2>
+      <h3>State Suppression <span class="eyebrow mute">(early 20th century)</span></h3>
+      <p>Washington State&rsquo;s exclusion of tribal fishers was the driving force behind widespread industrialization in the areas. Boxberger documents three closely related tactics of dispossession: commercial license requirements that treated treaty rights as a privilege; anti-trap legislation banning Lummi reef nets; and state courts that ruled in favor of commercial fishing interests whenever they conflicted with treaty claims <em>(Boxberger, 5&ndash;9)</em>. By 1900, Indian fishing was nearly extinct, deliberately caused by racial politics and economic interests of the cannery industry <em>(Boxberger, 2)</em>.</p>
+      <h3>The Fish Wars <span class="eyebrow mute">(1960s&ndash;70s)</span></h3>
+      <p>Through the 60s and 70s, game wardens berated the Nisqually people, dragging fishermen from canoes and using tear gas to conduct countless raids. Billy Frank Jr. was arrested <em>seventeen times</em> on that river alone <em>(Wilkinson, ch. 4&ndash;5)</em>. Frank&rsquo;s willingness to continue fishing on waters explicitly reserved for him and his people despite this violence ultimately forced the federal case that became <em>U.S. v. Washington</em>.</p>
+      <h2>The Boldt Decision</h2>
+      <p>In February of 1974, Judge George Boldt ruled in <em>United States v. State of Washington (384 F. Supp. 312, 1974)</em> that &ldquo;in common with&rdquo; entitled treaty tribes to <em>50 percent</em> of the harvestable salmon, creating an explicit allocation rather than a system of shared access <em>(Wilkinson, ch. 7&ndash;8)</em>. The backlash was immediate and violent, with &ldquo;Let&rsquo;s Can Boldt&rdquo; bumper stickers spread statewide and Lummi fishers being shot at on at least three occasions, before the Supreme Court upheld the ruling six-to-three in July 1979 <em>(Wilkinson, ch. 7&ndash;8; Boxberger, 154&ndash;156)</em>.</p>
+      <figure class="figure figure-inline">
+        <img src="billyfrankjr.jpg" alt="Billy Frank Jr. fishing on the Nisqually River, holding a large salmon above a boat filled with fish." style="width:100%;display:block;">
+        <figcaption>Billy Frank Jr. fishing on the Nisqually River, the same waters where he was first arrested at age 14 in 1945.</figcaption>
+      </figure>
+      <h2>After Boldt: Co-Management</h2>
+      <p>The Boldt decision legally restored access for the Lummi but did not solve dependency issues, as the people entered the post-1974 period with unemployment above <em>80 percent</em> and a commercial fleet severely shrunk through decades of exclusion <em>(Boxberger, 147&ndash;152)</em>. Nevertheless, the ruling established tribes as co-managers of salmon as a resource, allowing them to gather footing in all subsequent fishery negotiations and environmental issues <em>(Boxberger, 156&ndash;157)</em>. This infrastructure that had its foundation laid long ago serves to support tribal leadership in modern dam removal campaigns.</p>
+    </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a href="#home">
+        <span class="label">&larr; Home</span>
+        <span class="chapter-name">Contested Waters</span>
+      </a>
+      <a href="#cannery-labor" class="next">
+        <span class="label">Next &rarr;</span>
+        <span class="chapter-name">Chinese Immigrants &amp; the Salmon Cannery</span>
+      </a>
+    </nav>
+  </main>
+</div>
+
+
+<div class="page" id="page-cannery-labor">
+  <main>
+    <header class="page-header">
+      <p class="page-eyebrow">Chapter 02 &middot; Labor</p>
+      <h1 class="page-title">Chinese Immigrants &amp; the Salmon Cannery</h1>
+      <p class="page-deck">By the 1880s, the canned salmon industry of the Columbia and Fraser rivers ran on Chinese contract labor. By the 1910s, a single machine had erased that workforce — and kept the racial slur it was named for.</p>
+    </header>
+    <article class="article">
+      <p>By the late 1880s, the forty-mile stretch of river between Astoria and the sea had become the world&rsquo;s most concentrated industrial salmon fishery, with its canneries processing tens of millions of pounds of chinook and sockeye each season. This came almost entirely from the hands of Chinese contract workers. In 1866 there had been a single cannery, Hapgood, Hume and Company, packing 272,000 pounds. By 1884, thirty-seven different canneries packed roughly 42 million pounds of salmon <em>(Taylor, ch. 2)</em>. This massive growth was the product of a sophisticated racialized labor system and understanding what made that system work is necessary to see what it destroyed.</p>
+      <h2>Who Came and Why</h2>
+      <p>By the 1860s, anti-Asian laws restricted Chinese workers from staking mining claims in Oregon and Washington Territory. When white miners would move to new areas, Chinese laborers stayed behind to rework the abandoned diggings, forming a large, economically desperate workforce in the Pacific Northwest <em>(Taylor, ch. 2)</em>. When Columbia River canneries began to rapidly expand in the 1870s and 80s, cannery operators found workers with no legal standing to demand better conditions, no protection against displacement, and an existing infrastructure they could exploit at a large scale. The exclusionary laws essentially funneled Chinese labor into whatever work white capital needed that white workers would not take.</p>
+      <h2>The Contract Labor System</h2>
+      <p>The cannery industry managed its Chinese workforce through the &ldquo;China boss,&rdquo; a labor contractor who negotiated a flat price with the white cannery owner, then recruited, housed, and fed his own crew for the season <em>(Taylor, ch. 2)</em>. Workers arrived in the spring and departed each fall, living in segregated bunkhouses right next to the processing line. This arrangement was appealing to cannery owners, because it transferred all the labor costs and responsibilities onto the contractor. In turn, owners received a fixed price and were entirely isolated from any direct relationship with the men doing the work. Ultimately, it forced Chinese workers into the most dangerous and physically demanding processing jobs, keeping them separated from the white workforce. This made them easy to discard when demands fell, or when a cheaper technological substitute became available.</p>
+      <figure class="figure figure-wide">
+        <img src="cannery.jpg" alt="Engraving of Chinese workers inside the M.J. Kinney salmon cannery in Astoria, Oregon" style="width:100%;display:block;">
+        <figcaption>Chinese workers fill, seal, and stack cans inside the M.J. Kinney salmon cannery in Astoria, Oregon.</figcaption>
+      </figure>
+      <h3>Race on the Line</h3>
+      <p>Inside canneries, the racial division of labor was explicit. Chinese workers performed the skilled, dangerous, and labor-intensive butchering and cleaning work. Meanwhile, white workers held supervisory, less labor-intensive positions. Seasonally, Indigenous and Japanese workers filled roles at many different points in the production chain <em>(Taylor, ch. 2)</em>. In 1882, Congress passed the Chinese Exclusion Act, the precise moment when the Columbia canneries were most dependent on Chinese labor. At the same time, federal legislation made Chinese workers more vulnerable, but also indispensable to the industry that employed them. Their skilled labor became the foundation of a multi-million-dollar business, and their legal non-personhood made them profitable to hire.</p>
+      <p class="content-note">Content note: This section uses the machine&rsquo;s documented trade name, a racial slur, to analyze the relationship between racial capitalism and industrial labor displacement.</p>
+      <h2>The &ldquo;Iron Chink&rdquo;</h2>
+      <p>In 1903 a cannery engineer named Edmund A. Smith patented a butchering machine capable of processing up to sixty fish per minute, replacing the most skillful type of job that Chinese cannery crews performed <em>(Taylor, ch. 4)</em>. Within a decade, the machine became widespread throughout canneries. Its trade name, the &ldquo;Iron Chink,&rdquo; was the product&rsquo;s official brand name, used in industry catalogs, trade advertising, and promotional literature. The machine was named <em>for the workers it was built to replace</em>. The cannery industry had exploited Chinese labor for thirty years, concentrating workers in the most skilled positions because it kept wages down. When technology made that labor redundant, the industry commemorated the displacement in the machine&rsquo;s name.</p>
+      <h2>Aftermath</h2>
+      <p>The Chinese workers the Iron Chink displaced were replaced by the next available racialized workforce: Japanese workers from the 1900s to 1930s, Filipino workers from the 1920s onward, and Indigenous workers throughout British Columbia and Alaska <em>(Taylor, ch. 4&ndash;5)</em>. Each group assumed the same role, legally vulnerable and concentrated in the most expendable positions. Meanwhile, a machine that could process sixty fish per minute could process more salmon than the river could sustainably provide, and it did. The productivity increase that reduced labor costs also hastened the population collapses that would make hatcheries and dams politically and ecologically crucial.</p>
+    </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a href="#treaty-rights">
+        <span class="label">&larr; Previous</span>
+        <span class="chapter-name">Indigenous Fishing Traditions &amp; Treaty Rights</span>
+      </a>
+      <a href="#dams" class="next">
+        <span class="label">Next &rarr;</span>
+        <span class="chapter-name">Dams and Water Policy</span>
+      </a>
+    </nav>
+  </main>
+</div>
+
+
+<div class="page" id="page-dams">
+  <main>
+    <header class="page-header">
+      <p class="page-eyebrow">Chapter 03 &middot; Engineering</p>
+      <h1 class="page-title">Dams and Water Policy</h1>
+      <p class="page-deck">Bonneville. Grand Coulee. The four dams of the lower Snake. Each one was sold as the future. Each one was built across a salmon run.</p>
+    </header>
+    <article class="article">
+      <p>When Franklin Roosevelt arrived at Bonneville in 1937, he promised that the Columbia would light farmhouses that had never known electricity, irrigate desert into fertility, and free the Pacific Northwest from its dependence on eastern capital. Richard White frames this moment as the fullest expression of an Emersonian faith &mdash; the machine as nature&rsquo;s ally, with the river&rsquo;s energy being returned to the people who lived beside it.</p>
+
+      <h2>The Columbia as Machine</h2>
+      <p>White&rsquo;s central argument is that the Columbia is neither natural nor artificial but an &ldquo;organic machine&rdquo; in which human engineering and ecological processes have become intertwined. Rock Island (1933), Bonneville (1937), Grand Coulee (1942), The Dalles (1957): each dam was built with promises of mitigation. Grand Coulee offered none, and it actually blocked access to over 1,000 miles of upstream spawning habitat <em>(Taylor, p. 227; White, ch. 4)</em> &mdash; engineers chose to truck salmon to downstream tributaries instead of allowing them to cross the dam. White frames this construction as a choice, where people treated the river&rsquo;s ecological function as a secondary concern.</p>
+
+      <h2>What the Dams Did to the Fish</h2>
+      <p>The biological damage was found through four main mechanisms: blocked migration routes, higher reservoir temperatures, trapped spawning gravel, and turbine mortality for downstream-migrating juvenile salmon. Studies at Bonneville found that 10 to 15 percent of all smolts passing the dam died, and in the worst years up to 50 percent were lost <em>(White, ch. 4)</em>. Taylor concludes, &ldquo;The more hatcheries there were, the less essential habitat seemed; the less important habitat became, the easier it was to justify development and hatcheries&rdquo; <em>(Taylor, p. 222)</em>.</p>
+
+      <h2>The Politics of Power</h2>
+      <p>By 1943, Defense Plant Corporation facilities consumed 60 percent of BPA megawatt-hours; in 1970, the aluminum industry alone absorbed 40 percent of BPA energy <em>(White, ch. 3)</em>. When The Dalles Dam closed its gates in 1957 and backed the Columbia up over Celilo Falls, it drowned a place where, as White says, &ldquo;human work had created a knowledge of the river, where work had defined a way of life, a place that was already ancient when Lewis and Clark had passed&rdquo; <em>(White, ch. 4)</em>. The Army Corps paid the tribes $27.2 million in damages and called the destruction a &ldquo;conservation measure.&rdquo;</p>
+
+      <h2>The Lower Snake</h2>
+      <p>The four lower Snake River dams &mdash; Ice Harbor (1962), Lower Monumental (1969), Little Goose (1970), Lower Granite (1975) &mdash; had fish ladders and still managed to collapse salmon populations in the river. Unlike the upper Columbia dams, which served to power aluminum smelters and cities in the area, the lower Snake dams existed mainly to float barge traffic to Lewiston, Idaho. That narrower economic purpose has made their cost-benefit case increasingly difficult to defend as salmon runs have failed to recover.</p>
+    </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a href="#cannery-labor">
+        <span class="label">&larr; Previous</span>
+        <span class="chapter-name">Chinese Immigrants &amp; the Salmon Cannery</span>
+      </a>
+      <a href="#justice" class="next">
+        <span class="label">Next &rarr;</span>
+        <span class="chapter-name">Environmental Justice &amp; Conservation Today</span>
+      </a>
+    </nav>
+  </main>
+</div>
+
+
+<div class="page" id="page-justice">
+  <main>
+    <header class="page-header">
+      <p class="page-eyebrow">Chapter 04 &middot; Justice</p>
+      <h1 class="page-title">Environmental Justice &amp; Conservation Today</h1>
+      <p class="page-deck">The fight to bring salmon back has finally caught up with the fight to honor the treaties. The question is whether the conservation movement is willing to follow tribal leadership.</p>
+    </header>
+    <article class="article">
+      <p>In the winter of 2023 and 2024, the four dams of the lower Klamath River were demolished under a coalition led by the Yurok, Karuk, and Klamath tribes. Within months of this massive dam removal project, salmon were swimming through stretches of river they had not been able to access in over a century. White&rsquo;s framework outlines this explicitly: unmaking the machine requires as much deliberate effort as building it did, and requires leadership from the communities directly affected by their creation.</p>
+
+      <h2>Dam Removal as Restoration</h2>
+      <p>The Elwha removal (2011&ndash;2014), led by the Lower Elwha Klallam Tribe, was the first major test of the restoration strategy; steelhead trout appeared above the former dam site within two years. The Klamath followed on a larger scale, with tribal governments driving the coalition of people that secured federal authorization. Boxberger concludes that the co-management authority the Boldt framework established gave tribes the standing to lead these fights <em>(Boxberger, pp. 20&ndash;24)</em>. Salmon recovery and Indigenous sovereignty are intertwined, and the communities harmed first have led the most effective campaigns.</p>
+
+      <h2>The ESA, Hatcheries, and What Counts as a Salmon</h2>
+      <p>Multiple Chinook, coho, sockeye, and steelhead stocks have been listed under the Endangered Species Act since 1991. The structural problem Taylor identifies is that if hatchery fish count toward ESA population targets, wild populations can decline while the numbers look stable, since hatcheries compete with wild fish for food and spawning gravel as they conceal the wild population collapse <em>(Taylor, ch. 9)</em>. Hatcheries were built to satisfy the dam damage, not to recover wild fish. The law has consistently measured recovery by the wrong standard, as counting hatchery fish serves to hide the fact that wild populations are still collapsing.</p>
+
+      <h2>Convergence</h2>
+      <p>White&rsquo;s conclusion says that treating the Columbia as pure infrastructure transferred the burden of its costs entirely to people excluded from the decisions <em>(White, conclusion)</em>. Boxberger documents this clearly, showing how the Lummi lost access guaranteed by treaties through deliberate policy changes <em>(Boxberger, pp. 20&ndash;24)</em>. White states that they &ldquo;validated their rights to catch a fish that has been at the center of their common life for millennia&rdquo; only to &ldquo;find the fish gone&hellip; left to savor the bitterness of a promise broken even in its keeping.&rdquo; The movement that absorbed tear gas on the Nisqually in the 1960s, forced <em>U.S. v. Washington</em>, and built the co-management infrastructure of the 1970s is the same movement leading dam removal in the 2020s. The communities who faced the costs of the dams hold the deepest knowledge of what was lost and are crucial in repairing it.</p>
+
+      <h2>Closing</h2>
+      <p>The four lower Snake River dams still stand, the ESA listings have not recovered wild fish, and the Boldt framework remains contested in court. What this project has traced through treaty rights, cannery labor, and federal hydropower is a consistent pattern showing how the people who bore the costs of these decisions were never at the table when they were made.</p>
+    </article>
+    <nav class="chapter-nav" aria-label="Chapter navigation">
+      <a href="#dams">
+        <span class="label">&larr; Previous</span>
+        <span class="chapter-name">Dams and Water Policy</span>
+      </a>
+      <a href="#works-cited" class="next">
+        <span class="label">Sources &rarr;</span>
+        <span class="chapter-name">Works Cited</span>
+      </a>
+    </nav>
+  </main>
+</div>
+
+
+<div class="page" id="page-works-cited">
+  <main>
+    <header class="page-header">
+      <p class="page-eyebrow">Sources</p>
+      <h1 class="page-title">Works Cited</h1>
+    </header>
+    <ol class="bib-list">
+      <li class="bib-entry" id="cite-white">
+        <div class="bib-tags">Annotated <span class="sep">&middot;</span> Academic Press</div>
+        <div class="bib-citation">
+          White, Richard. <em>The Organic Machine: The Remaking of the Columbia River</em>. Hill and Wang, 1995.
+        </div>
+        <div class="bib-annotation">
+          <p>Richard White is an environmental historian whose <em>The Organic Machine</em> uses the Columbia River to argue that the boundary between the "natural" and the "human" is fundamentally unstable. He claims that centuries of Indigenous fishing, hydroelectric development, and federal water management have transformed the river itself into a "machine" of sorts.</p>
+          <p>The book traces how practices like Indigenous fishing weirs and New Deal dams in the Columbia have made distinguishing "natural" salmon runs from managed ones nearly impossible.</p>
+          <p><em>The Organic Machine</em> serves as a foundation for this project, supporting the site's central argument that salmon collapse is deeply tied to the history of colonial resource extraction.</p>
+        </div>
+      </li>
+      <li class="bib-entry" id="cite-taylor">
+        <div class="bib-tags">Annotated <span class="sep">&middot;</span> Academic Press</div>
+        <div class="bib-citation">
+          Taylor, Joseph E. <em>Making Salmon: An Environmental History of the Northwest Fisheries Crisis</em>. U of Washington P, 1999.
+        </div>
+        <div class="bib-annotation">
+          <p>Joseph Taylor's <em>Making Salmon</em> focuses on the collapse of Pacific salmon populations from the mid-nineteenth century through the late twentieth century, walking through different programs that promised to "solve" the fisheries crisis while ultimately making it worse.</p>
+          <p>Taylor argues that the commodification of salmon prioritized economic goals over sustainability, making salmon "recovery" a perpetual crisis created by the very industries claiming to address it.</p>
+          <p>This source informs the Cannery Labor and Dams chapters, since Taylor's account directly connects the industrial origins of salmon decline to programs that make up the modern conservation and environmental justice crisis.</p>
+        </div>
+      </li>
+      <li class="bib-entry" id="cite-boxberger">
+        <div class="bib-tags">Annotated <span class="sep">&middot;</span> Academic Press</div>
+        <div class="bib-citation">
+          Boxberger, Daniel L. <em>To Fish in Common: The Ethnohistory of Lummi Indian Salmon Fishing</em>. U of Nebraska P, 1989.
+        </div>
+        <div class="bib-annotation">
+          <p>Daniel Boxberger's peer-reviewed article provides a detailed case study of how commercial competition, federal fisheries regulations, and dam construction combined to displace the Lummi people from salmon fisheries that their 1855 Point Elliott Treaty explicitly guaranteed them.</p>
+          <p>Boxberger documents that Lummi fishing did not decline because of any lack of knowledge or practice, but because commercial fishermen and federal agencies ultimately restricted tribal access to treaty waters.</p>
+          <p>The article grounds the project's claims about Indigenous rights erosion in documented history rather than general narrative, and supports the Treaty Rights chapter's argument that the loss of access was deliberate.</p>
+        </div>
+      </li>
+      <li class="bib-entry" id="cite-wilkinson">
+        <div class="bib-tags">Annotated <span class="sep">&middot;</span> Academic Press</div>
+        <div class="bib-citation">
+          Wilkinson, Charles. <em>Messages from Frank&rsquo;s Landing: A Story of Salmon, Treaties, and the Indian Way</em>. U of Washington P, 2000.
+        </div>
+        <div class="bib-annotation">
+          <p>Charles Wilkinson&rsquo;s book offers a close narrative account of Billy Frank Jr. and the Fish Wars of the 1960s and 1970s, tracing the legal and political struggle that culminated in the 1974 Boldt Decision. Wilkinson grounds abstract treaty-rights arguments in the lives of specific Nisqually people and specific places on the river.</p>
+          <p>The book documents how tribes sustained decades of arrest, violence, and regulatory exclusion before federal courts affirmed what the 1854 treaty had always guaranteed: the right to catch up to half the harvestable salmon at usual and accustomed grounds.</p>
+          <p>This source supports the Treaty Rights chapter&rsquo;s argument that the loss of fishing access was deliberate and systematic, and that its reversal required organized tribal resistance rather than regulatory goodwill.</p>
+        </div>
+      </li>
+      <li class="bib-entry">
+        <div class="bib-tags">AI Tool</div>
+        <div class="bib-citation">
+          &ldquo;Claude.&rdquo; <em>Claude.ai</em>, Anthropic, 2026, claude.ai.
+        </div>
+        <div class="bib-annotation">
+          <p>Claude (Anthropic) was used to design and build the technical infrastructure of this website, including all HTML, CSS, and JavaScript — page layout, navigation, scroll animations, the interactive citation-linking system, image integration, and figure formatting.</p>
+        </div>
+      </li>
+    </ol>
+
+    <section class="resource-section">
+      <p class="resource-section-heading">Online Resources</p>
+      <ul class="resource-list">
+        <li class="resource-item">
+          <a href="https://nwifc.org" target="_blank" rel="noopener" class="resource-name">Northwest Indian Fisheries Commission</a>
+          <span class="resource-url">nwifc.org</span>
+          <p class="resource-desc">The tribal co-management body established after the Boldt Decision. Publishes current data on salmon populations and tribal fisheries management.</p>
+        </li>
+        <li class="resource-item">
+          <a href="https://critfc.org" target="_blank" rel="noopener" class="resource-name">Columbia River Inter-Tribal Fish Commission</a>
+          <span class="resource-url">critfc.org</span>
+          <p class="resource-desc">Represents four Columbia River treaty tribes on salmon and steelhead management. Includes historical and scientific resources.</p>
+        </li>
+        <li class="resource-item">
+          <a href="https://www.fisheries.noaa.gov" target="_blank" rel="noopener" class="resource-name">NOAA Fisheries: Pacific Salmon</a>
+          <span class="resource-url">fisheries.noaa.gov</span>
+          <p class="resource-desc">Federal data on ESA-listed salmon stocks, hatchery programs, and recovery plans.</p>
+        </li>
+        <li class="resource-item">
+          <a href="https://ohs.org" target="_blank" rel="noopener" class="resource-name">Celilo Falls Archive &mdash; Oregon Historical Society</a>
+          <span class="resource-url">ohs.org</span>
+          <p class="resource-desc">Archival photographs and oral histories related to the drowning of Celilo Falls in 1957.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <em>Contested Waters</em> &middot; Colin Smith &middot; ESPM 50AC, UC Berkeley, Spring 2026
+    </div>
+  </footer>
+
+
+<script>
+
+(function () {
+  'use strict';
+
+  document.documentElement.classList.add('js-enabled');
+
+  const reduceMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Router ---- */
+  const PAGES = ['home','treaty-rights','cannery-labor','dams','justice','works-cited'];
+
+  function navigate(pageId) {
+    if (!PAGES.includes(pageId)) pageId = 'home';
+
+    // Show/hide pages
+    PAGES.forEach(id => {
+      const el = document.getElementById('page-' + id);
+      if (el) el.classList.toggle('active', id === pageId);
+    });
+
+    // Update nav active state
+    document.querySelectorAll('.nav-list a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === pageId);
+    });
+
+    // Update progress bar visibility
+    const article = document.querySelector('#page-' + pageId + ' .article, #page-' + pageId + ' .bib-list');
+    const progress = document.querySelector('.progress');
+    if (progress) {
+      progress.style.width = '0';
+      progress.style.display = article ? 'block' : 'none';
+    }
+
+    // Reset nav section indicator
+    const indicator = document.querySelector('.nav-section');
+    if (indicator) {
+      indicator.textContent = '';
+      indicator.classList.remove('visible');
+    }
+
+    window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => {
+      initReveal(pageId);
+      initProgressBar(pageId);
+      initSectionIndicator(pageId);
+      initParallax(pageId);
+    });
+  }
+
+  function getHash() {
+    return location.hash.slice(1) || 'home';
+  }
+
+  window.addEventListener('hashchange', () => navigate(getHash()));
+
+  /* ---- Mobile nav toggle ---- */
+  const toggle = document.querySelector('.nav-toggle');
+  const navList = document.querySelector('.nav-list');
+  if (toggle && navList) {
+    toggle.addEventListener('click', () => {
+      const open = navList.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navList.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') navList.classList.remove('open');
+    });
+  }
+
+  /* ---- Reveal ---- */
+  let currentObserver = null;
+
+  function initReveal(pageId) {
+    if (currentObserver) { currentObserver.disconnect(); currentObserver = null; }
+
+    const page = document.getElementById('page-' + pageId);
+    if (!page) return;
+
+    const revealSelectors = [
+      '.intro p','.page-eyebrow','.page-title','.page-deck',
+      '.article > p','.article > h2','.article > h3',
+      '.article > .figure','.article > .pullquote','.article > blockquote',
+      '.bib-entry','.chapter-nav',
+    ];
+
+    // Remove old reveal state in this page
+    page.querySelectorAll('.reveal').forEach(el => {
+      el.classList.remove('reveal', 'in');
+    });
+
+    const targets = page.querySelectorAll(revealSelectors.join(','));
+    targets.forEach(el => el.classList.add('reveal'));
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const initiallyVisible = [];
+      targets.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) initiallyVisible.push(el);
+      });
+      initiallyVisible.forEach((el, i) => {
+        setTimeout(() => el.classList.add('in'), i * 40);
+      });
+
+      currentObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '0px 0px 100px 0px', threshold: 0 }
+      );
+
+      targets.forEach(el => {
+        if (!el.classList.contains('in')) currentObserver.observe(el);
+      });
+    } else {
+      targets.forEach(el => el.classList.add('in'));
+    }
+  }
+
+  /* ---- Progress bar ---- */
+  let progressHandler = null;
+
+  function initProgressBar(pageId) {
+    const progress = document.querySelector('.progress');
+    if (!progress) return;
+    if (progressHandler) {
+      window.removeEventListener('scroll', progressHandler);
+      window.removeEventListener('resize', progressHandler);
+      progressHandler = null;
+    }
+
+    const page = document.getElementById('page-' + pageId);
+    if (!page) return;
+    const article = page.querySelector('.article, .bib-list');
+    if (!article) return;
+
+    progressHandler = () => {
+      const rect = article.getBoundingClientRect();
+      const total = article.offsetHeight - window.innerHeight;
+      const passed = Math.min(Math.max(-rect.top, 0), total);
+      const pct = total > 0 ? (passed / total) * 100 : 0;
+      progress.style.width = pct + '%';
+    };
+    window.addEventListener('scroll', progressHandler, { passive: true });
+    window.addEventListener('resize', progressHandler);
+    progressHandler();
+  }
+
+  /* ---- Section indicator ---- */
+  let sectionHandler = null;
+
+  function initSectionIndicator(pageId) {
+    if (sectionHandler) {
+      window.removeEventListener('scroll', sectionHandler);
+      window.removeEventListener('resize', sectionHandler);
+      sectionHandler = null;
+    }
+
+    const indicator = document.querySelector('.nav-section');
+    if (!indicator) return;
+
+    const page = document.getElementById('page-' + pageId);
+    if (!page) return;
+    const sectionHeads = page.querySelectorAll('.article > h2');
+    if (!sectionHeads.length) return;
+
+    sectionHandler = () => {
+      let current = null;
+      const trigger = 80;
+      sectionHeads.forEach(h => {
+        if (h.getBoundingClientRect().top < trigger) current = h;
+      });
+      if (current) {
+        indicator.textContent = current.textContent;
+        indicator.classList.add('visible');
+      } else {
+        indicator.textContent = '';
+        indicator.classList.remove('visible');
+      }
+    };
+    window.addEventListener('scroll', sectionHandler, { passive: true });
+    window.addEventListener('resize', sectionHandler);
+    sectionHandler();
+  }
+
+  /* ---- Hero parallax (home only) ---- */
+  let parallaxHandler = null;
+
+  function initParallax(pageId) {
+    if (parallaxHandler) {
+      window.removeEventListener('scroll', parallaxHandler);
+      parallaxHandler = null;
+    }
+    if (pageId !== 'home') return;
+    if (reduceMotion) return;
+    if (!window.matchMedia('(min-width: 768px)').matches) return;
+
+    const heroImage = document.querySelector('#page-home .hero-image');
+    const heroSection = document.querySelector('#page-home .hero');
+    if (!heroImage || !heroSection) return;
+
+    let ticking = false;
+    const update = () => {
+      const rect = heroSection.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) { ticking = false; return; }
+      const offset = -rect.top * 0.3;
+      heroImage.style.transform = `translate3d(0, ${offset}px, 0)`;
+      ticking = false;
+    };
+    parallaxHandler = () => {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    };
+    window.addEventListener('scroll', parallaxHandler, { passive: true });
+    update();
+  }
+
+  /* ---- In-text citation links ---- */
+  function initCiteLinks() {
+    const authorMap = {
+      'wilkinson': 'cite-wilkinson',
+      'boxberger': 'cite-boxberger',
+      'white':     'cite-white',
+      'taylor':    'cite-taylor',
+    };
+
+    function makeClickHandler(targetId) {
+      return function(e) {
+        e.preventDefault();
+        history.pushState(null, '', '#works-cited');
+        navigate('works-cited');
+        setTimeout(() => {
+          const target = document.getElementById(targetId);
+          if (!target) return;
+          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          target.classList.remove('cite-highlighted');
+          void target.offsetWidth;
+          target.classList.add('cite-highlighted');
+          target.addEventListener('animationend', () => {
+            target.classList.remove('cite-highlighted');
+          }, { once: true });
+        }, 120);
+      };
+    }
+
+    document.querySelectorAll('.article em, figcaption em').forEach(em => {
+      const text = em.textContent.trim();
+      if (!text.startsWith('(')) return;
+
+      const inner = text.startsWith('(') && text.endsWith(')')
+        ? text.slice(1, -1)
+        : text.slice(1);
+      const parts = inner.split(';').map(p => p.trim());
+
+      if (parts.length > 1) {
+        // Compound citation — build a span with one link per author
+        const span = document.createElement('span');
+        span.appendChild(document.createTextNode('('));
+        parts.forEach((part, i) => {
+          if (i > 0) span.appendChild(document.createTextNode('; '));
+          const authorMatch = part.match(/^([A-Z][a-zA-Z]+)/);
+          const targetId = authorMatch ? authorMap[authorMatch[1].toLowerCase()] : null;
+          if (targetId) {
+            const a = document.createElement('a');
+            a.className = 'cite-link';
+            a.href = '#works-cited';
+            a.textContent = part;
+            a.addEventListener('click', makeClickHandler(targetId));
+            span.appendChild(a);
+          } else {
+            span.appendChild(document.createTextNode(part));
+          }
+        });
+        span.appendChild(document.createTextNode(')'));
+        em.replaceWith(span);
+      } else {
+        // Single citation
+        const match = text.match(/\(([A-Z][a-zA-Z]+)/);
+        if (!match) return;
+        const targetId = authorMap[match[1].toLowerCase()];
+        if (!targetId) return;
+        const a = document.createElement('a');
+        a.className = 'cite-link';
+        a.href = '#works-cited';
+        a.dataset.cite = targetId;
+        a.innerHTML = em.innerHTML;
+        a.addEventListener('click', makeClickHandler(targetId));
+        em.replaceWith(a);
+      }
+    });
+  }
+
+  initCiteLinks();
+
+  // Boot
+  navigate(getHash());
+})();
+
+</script>
+</body>
+</html>
